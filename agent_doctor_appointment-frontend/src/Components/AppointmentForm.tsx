@@ -494,7 +494,7 @@ export default function AppointmentForm() {
                 value={formData.name}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                placeholder="Sara Johnson"
+                placeholder="username"
                 className={fieldClass("name")}
               />
               {touched.name && errors.name && (
@@ -559,7 +559,7 @@ export default function AppointmentForm() {
                   value={formData.email}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="sara@gmail.com"
+                  placeholder="email@email.com"
                   className={fieldClass("email")}
                 />
                 {touched.email && errors.email && (

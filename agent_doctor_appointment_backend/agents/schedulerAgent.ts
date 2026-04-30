@@ -1,4 +1,6 @@
 import { google } from "googleapis";
+import fs from "fs";
+import path from "path";
 import { TriageResult, DoctorType } from "./triageAgent";
  
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -63,8 +65,32 @@ const APPOINTMENT_DURATION_MINUTES = 30;
 // ─── Google Calendar client ───────────────────────────────────────────────────
  
 function getCalendarClient() {
+  const keyPath = process.env.GOOGLE_SERVICE_ACCOUNT_PATH;
+  if (!keyPath) {
+    throw new Error("Google service account path is not configured. Set GOOGLE_SERVICE_ACCOUNT_PATH in .env.");
+  }
+
+  const resolvedPath = path.resolve(process.cwd(), keyPath);
+  if (!fs.existsSync(resolvedPath)) {
+    throw new Error(`Google service account file not found at ${resolvedPath}`);
+  }
+
+  const rawCredentials = fs.readFileSync(resolvedPath, "utf-8");
+  let credentials: { private_key?: string };
+  try {
+    credentials = JSON.parse(rawCredentials);
+  } catch {
+    throw new Error(`Google service account file at ${resolvedPath} is not valid JSON.`);
+  }
+
+  if (!credentials.private_key || credentials.private_key.includes("YOUR_PRIVATE_KEY")) {
+    throw new Error(
+      `Google service account private_key is invalid. Replace the placeholder key in ${resolvedPath} with a real service account JSON file.`
+    );
+  }
+
   const auth = new google.auth.GoogleAuth({
-    keyFile: process.env.GOOGLE_SERVICE_ACCOUNT_PATH,
+    keyFile: resolvedPath,
     scopes: ["https://www.googleapis.com/auth/calendar"],
   });
   return google.calendar({ version: "v3", auth });

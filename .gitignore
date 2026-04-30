@@ -1,4 +1,6 @@
 node_modules
 .env
 dist
-buildagent_doctor_appointment_backend/google-credentials.json
+build
+
+google-credentials.json
