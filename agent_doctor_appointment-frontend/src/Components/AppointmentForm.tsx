@@ -170,7 +170,6 @@ export default function AppointmentForm() {
     try {
       await confirmAppointment({
         booking_ref: schedule.booking_ref,
-        calendar_id: schedule.calendar_id,
         booked_date: schedule.booked_date,
         booked_time: schedule.booked_time,
         patient_name: patientData.name,

@@ -41,7 +41,6 @@ export async function confirmAppointment(
 ): Promise<void> {
   const {
     booking_ref,
-    calendar_id,
     booked_date,
     booked_time,
     patient_name,
@@ -50,7 +49,7 @@ export async function confirmAppointment(
     email,
   } = req.body;
  
-  if (!booking_ref || !calendar_id || !booked_date || !booked_time
+  if (!booking_ref || !booked_date || !booked_time
     || !patient_name || !doctor_type || !urgency || !email) {
     res.status(400).json({ success: false, message: "Missing required confirmation fields." });
     return;
@@ -61,7 +60,6 @@ export async function confirmAppointment(
   try {
     // ── 1. Book the calendar slot ───────────────────────────────────────────
     await bookSlot({
-      calendar_id,
       booked_date,
       booked_time,
       patient_name,

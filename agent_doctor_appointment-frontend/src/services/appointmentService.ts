@@ -35,7 +35,6 @@ export interface ConfirmPayload {
   email: string;
   urgency: string;
   booking_ref: string;
-  calendar_id: string;
   booked_date: string;
   booked_time: string;
   patient_name: string;

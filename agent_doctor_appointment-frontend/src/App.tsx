@@ -1,7 +1,6 @@
 // src/App.tsx
 
 import AppointmentForm from "./Components/AppointmentForm";
-//import AppointmentCard from "./components/AppointmentCard";
 
 export default function App() {
   return (
